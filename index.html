@@ -183,6 +183,21 @@ section{padding:80px 0;position:relative}
 .plinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:4px}
 .plinks a{font-weight:600;font-size:.88rem;color:var(--a1)}
 .plinks a:hover{text-decoration:underline}
+/* compact project cards */
+.pmedia{min-height:190px}.main{min-height:170px}
+.play{width:52px;height:52px;margin:-26px 0 0 -26px}.play:before{border-left-width:16px;border-top-width:10px;border-bottom-width:10px;margin-left:4px}
+.thumbs{padding:8px}.thumbs button{flex-basis:62px;height:44px}
+.pbody{padding:18px 20px;gap:9px}
+.pbody h3{font-size:1.12rem;line-height:1.25}
+.pbody p{font-size:.86rem;line-height:1.5}
+.pmeta{font-size:.7rem}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.kpi{padding:7px 10px;border-radius:10px}.kpi b{font-size:1rem}.kpi small{font-size:.68rem}
+.pbody details{font-size:.84rem;color:var(--muted)}
+.pbody summary{cursor:pointer;font-weight:600;color:var(--a1);font-size:.82rem;padding:2px 0}
+.pbody details ul{margin:6px 0 0 18px;font-size:.84rem}
+.chips span{font-size:.7rem;padding:2px 9px}
+.plinks a{font-size:.82rem}
 
 /* timeline */
 .timeline{position:relative;margin-left:10px;padding-left:34px}
@@ -400,8 +415,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.5px
   .roles{font-size:.85rem;letter-spacing:2px}
   .cta .btn{flex:1 1 auto;justify-content:center}
   .card{padding:18px}
-  .pbody{padding:18px}
-  .pmedia{min-height:220px}.main{min-height:200px}
+  .pbody{padding:16px}
+  .pmedia{min-height:170px}.main{min-height:160px}
   .timeline{margin-left:4px;padding-left:26px}
   .tl:before{left:-34px}
   .courses span{white-space:normal}
@@ -732,11 +747,22 @@ var PROJECTS=[
   chips:['Arduino Uno / Nano','MPU6050','HC-05 Bluetooth','L298N','Embedded C'],
   video:'1Z79xjUX3c-fpbznH7vWVnkxTTwDNPF5Z', images:['1r12iHxZNkd5KfO7sZIoAqdAEbA5N5-D8','1N_KkPY7wQiBS9DLSvuZ5fw64UTRY8Uxn','1UOMMqoz5eUZ7tHD7-3mDP6rflyOjyg8g','1LWpfWKg-ZHllINosF4J4g83Bzr9CAKQU','1qpHntZjoLVJkxTFXFH4arhx-ABqAPAWl','1QjGiqjiuMNeuHOoUQjdC6MQBN-Q6E_3b'],
   links:[['Read the report ↗','https://drive.google.com/file/d/1gbs9VfxvWDddKkg_kIIngeMPrrDHWcGn/view']]}
+,
+
+ {group:'sw', cat:'ml web', icon:'📚', meta:'Personal project · 2026 · Live with 5 courses',
+  title:'Masar — Course Study Assistant',
+  desc:'A full web platform for students, doctors and administrators that answers a question only from the course slides, shows the lecture and slide number, and says “Not found in the course” instead of inventing an answer. English and Arabic, light and dark, computer and phone. Live with five courses.',
+  kpis:[['87.6%','topic classifier'],['77.9%','search Top-1'],['93 / 100','off-topic refused'],['238','automatic tests']],
+  points:['Flask app with about 140 routes, 3 user roles and a role-based permission system; 5 courses, 35 lectures, 525 slides, 2,100 questions.','Search over slides (TF-IDF, BM25, LSA) + a “Not found” gate; MobileNetV2 + OCR recognise the lecture from a phone photo.','Rafiq: a three-layer assistant (care rules, trained understanding model, guarded LLM agent) with a Care option for student well-being.','Exams with timer and auto-grading, Study Studio (summary, flash cards, mind map), progress and study plan, activity log, daily backups.'],
+  chips:['Python','Flask','scikit-learn','TensorFlow / Keras','MobileNetV2','Tesseract OCR','NLP / RAG','Arabic RTL'],
+  cover:'masar/ask.jpg', images:[], localImages:['masar/progress.jpg','masar/doctor.jpg','masar/rafiq-ar.jpg'],
+  links:[['GitHub repo ↗','https://github.com/ahmedhallawa82/Masar'],['Overview video ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Overview_Video.mp4'],['Technical report ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Technical_Report.pdf'],['Live site ↗','https://ahmedhallawa.pythonanywhere.com']]}
 ];
 
 var GROUPS=[
  {id:'ai', title:'AI &amp; Computer Vision', sub:'Deep learning, detection, tracking and industrial vision'},
- {id:'rob', title:'Robotics &amp; Embedded Systems', sub:'Control, sensors and microcontroller firmware'}
+ {id:'rob', title:'Robotics &amp; Embedded Systems', sub:'Control, sensors and microcontroller firmware'},
+ {id:'sw', title:'Software &amp; Web Systems', sub:'Full-stack products with AI inside'}
 ];
 
 var CERTS=[
@@ -755,7 +781,7 @@ var CERTS=[
 // emails you a random alias you can paste here instead of the address, to hide it from the source.
 var MSG_ENDPOINT='https://formsubmit.co/ajax/ahmedhallawa@ieee.org';
 
-var STACK=['Python','YOLOv8','OpenCV','TensorFlow','PyTorch','ByteTrack','Arduino','PID Control','MATLAB / Simulink','SolidWorks','CoppeliaSim','Streamlit','CustomTkinter','Roboflow','Git & GitHub'];
+var STACK=['Python','YOLOv8','OpenCV','TensorFlow','PyTorch','ByteTrack','Arduino','PID Control','MATLAB / Simulink','SolidWorks','CoppeliaSim','Streamlit','CustomTkinter','Roboflow','Flask','scikit-learn','Git & GitHub'];
 /* ============================================================================ */
 
 (function(){
@@ -774,24 +800,25 @@ var STACK=['Python','YOLOv8','OpenCV','TensorFlow','PyTorch','ByteTrack','Arduin
   // projects
   var fb=function(icon){return 'this.style.display=\'none\';this.insertAdjacentHTML(\'afterend\',\'<div class=fallback>'+icon+'</div>\')'};
   function card(p){
-    var cover=p.video||p.images[0];
-    var main='<div class="main" '+(p.video?'data-video="'+p.video+'"':(p.images[0]?'data-img="'+p.images[0]+'"':''))+'>'+
-      (cover?'<img loading="lazy" src="'+THUMB(cover)+'" alt="'+esc(p.title)+'" onerror="'+fb(p.icon)+'">':'<div class="fallback">'+p.icon+'</div>')+
+    var cover=p.video||p.images[0]||p.cover;
+    var main='<div class="main" '+(p.video?'data-video="'+p.video+'"':(p.images[0]?'data-img="'+p.images[0]+'"':(p.cover?'data-local="'+p.cover+'"':'')))+'>'+
+      (cover?'<img loading="lazy" src="'+(p.video||p.images[0]?THUMB(cover):cover)+'" alt="'+esc(p.title)+'" onerror="'+fb(p.icon)+'">':'<div class="fallback">'+p.icon+'</div>')+
       (p.video?'<span class="play" aria-label="Play video"></span><span class="mlabel">▶ Watch demo</span>':'')+'</div>';
     var vids=(p.videos||[]).map(function(id){return '<button class="vthumb" data-video="'+id+'" aria-label="Play second demo video"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.style.display=\'none\'"><i>▶</i></button>'}).join('');
-    var thumbs=(p.images.length||vids)?'<div class="thumbs">'+vids+p.images.map(function(id){return '<button data-img="'+id+'" aria-label="Open image"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.parentNode.style.display=\'none\'"></button>'}).join('')+'</div>':'';
+    var lthumbs=(p.localImages||[]).map(function(u){return '<button data-local="'+u+'" aria-label="Open image"><img loading="lazy" src="'+u+'" alt=""></button>'}).join('');
+    var thumbs=(p.images.length||vids||lthumbs)?'<div class="thumbs">'+vids+lthumbs+p.images.map(function(id){return '<button data-img="'+id+'" aria-label="Open image"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.parentNode.style.display=\'none\'"></button>'}).join('')+'</div>':'';
     return '<article class="project reveal" data-cat="'+p.cat+'">'+
       '<div class="pmedia">'+main+thumbs+'</div>'+
       '<div class="pbody"><div class="pmeta">'+esc(p.meta)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+
       '<div class="kpis">'+p.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k[0])+'</b><small>'+esc(k[1])+'</small></div>'}).join('')+'</div>'+
-      (p.points.length?'<ul>'+p.points.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
+      (p.points.length?'<details><summary>Highlights</summary><ul>'+p.points.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>':'')+
       '<div class="chips">'+p.chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>'+
       (p.links.length?'<div class="plinks">'+p.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join('')+'</div>':'')+
       '</div></article>';
   }
   document.getElementById('plist').innerHTML=GROUPS.map(function(g){
     var ps=PROJECTS.filter(function(p){return p.group===g.id});
-    return '<div class="pgroup" id="g-'+g.id+'"><div class="ghead reveal"><h3>'+g.title+'</h3><span>'+ps.length+' projects</span><p>'+g.sub+'</p></div><div class="gitems">'+ps.map(card).join('')+'</div></div>';
+    return '<div class="pgroup" id="g-'+g.id+'"><div class="ghead reveal"><h3>'+g.title+'</h3><span>'+ps.length+(ps.length===1?' project':' projects')+'</span><p>'+g.sub+'</p></div><div class="gitems">'+ps.map(card).join('')+'</div></div>';
   }).join('');
 
   // certificates
