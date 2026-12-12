@@ -9,8 +9,8 @@
 <meta name="description" content="Portfolio of Ahmed Esam Yahia Hallawa — Mechatronics & AI Automation engineering student at Benha University. Computer vision, robotics and embedded systems projects.">
 <meta property="og:title" content="Ahmed Hallawa — Portfolio">
 <meta property="og:description" content="Mechatronics & AI Automation Engineering Student — projects, leadership and certifications.">
-<meta property="og:url" content="https://ahmedhallawa82.github.io/">
-<link rel="canonical" href="https://ahmedhallawa82.github.io/">
+<meta property="og:url" content="https://ahmedhallawa82.github.io/ahmedhallawa.github.io/">
+<link rel="canonical" href="https://ahmedhallawa82.github.io/ahmedhallawa.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&display=swap" rel="stylesheet">
 <style>
@@ -258,6 +258,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
 @keyframes fade{from{opacity:0}}
 .mbox{position:relative;width:min(1000px,100%);max-height:90vh;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:scale(.94)}}
+.mbox video{width:100%;max-height:85vh;aspect-ratio:16/9;border-radius:14px;background:#000}
 .mbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
 .mbox iframe.doc{aspect-ratio:auto;height:85vh}
 .mbox img{width:100%;max-height:85vh;object-fit:contain;border-radius:14px;background:#000}
@@ -513,6 +514,7 @@ html.pre-on #pre{display:grid}
       <div class="cta reveal" style="--d:.4s">
         <a class="btn primary" href="#projects">Explore my work →</a>
         <a class="btn" href="https://www.linkedin.com/in/ahmedhallawa82" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ahmedhallawa82" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="photo reveal zoom" style="--d:.2s">
@@ -639,6 +641,7 @@ html.pre-on #pre{display:grid}
     <div class="cta">
       <a class="btn primary" href="mailto:ahmedhallawa@ieee.org" title="ahmedhallawa@ieee.org">✉ Email</a>
       <a class="btn" href="https://www.linkedin.com/in/ahmedhallawa82" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ahmedhallawa82" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="Ahmed_Hallawa_CV.pdf" download>⬇ Professional CV</a>
       <a class="btn" href="Ahmed_Hallawa_Volunteer_CV.pdf" download>⬇ Volunteer CV</a>
     </div>
@@ -755,14 +758,14 @@ var PROJECTS=[
   kpis:[['87.6%','topic classifier'],['77.9%','search Top-1'],['93 / 100','off-topic refused'],['238','automatic tests']],
   points:['Flask app with about 140 routes, 3 user roles and a role-based permission system; 5 courses, 35 lectures, 525 slides, 2,100 questions.','Search over slides (TF-IDF, BM25, LSA) + a “Not found” gate; MobileNetV2 + OCR recognise the lecture from a phone photo.','Rafiq: a three-layer assistant (care rules, trained understanding model, guarded LLM agent) with a Care option for student well-being.','Exams with timer and auto-grading, Study Studio (summary, flash cards, mind map), progress and study plan, activity log, daily backups.'],
   chips:['Python','Flask','scikit-learn','TensorFlow / Keras','MobileNetV2','Tesseract OCR','NLP / RAG','Arabic RTL'],
-  cover:'masar/ask.jpg', images:[], localImages:['masar/progress.jpg','masar/doctor.jpg','masar/rafiq-ar.jpg'],
+  cover:'masar/poster.jpg', vid:'masar/overview.mp4', vtt:'masar/overview.vtt', images:[],
   links:[['GitHub repo ↗','https://github.com/ahmedhallawa82/Masar'],['Overview video ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Overview_Video.mp4'],['Technical report ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Technical_Report.pdf'],['Live site ↗','https://ahmedhallawa.pythonanywhere.com']]}
 ];
 
 var GROUPS=[
+ {id:'sw', title:'Software &amp; Web Systems', sub:'Full-stack products with AI inside'},
  {id:'ai', title:'AI &amp; Computer Vision', sub:'Deep learning, detection, tracking and industrial vision'},
- {id:'rob', title:'Robotics &amp; Embedded Systems', sub:'Control, sensors and microcontroller firmware'},
- {id:'sw', title:'Software &amp; Web Systems', sub:'Full-stack products with AI inside'}
+ {id:'rob', title:'Robotics &amp; Embedded Systems', sub:'Control, sensors and microcontroller firmware'}
 ];
 
 var CERTS=[
@@ -800,10 +803,10 @@ var STACK=['Python','YOLOv8','OpenCV','TensorFlow','PyTorch','ByteTrack','Arduin
   // projects
   var fb=function(icon){return 'this.style.display=\'none\';this.insertAdjacentHTML(\'afterend\',\'<div class=fallback>'+icon+'</div>\')'};
   function card(p){
-    var cover=p.video||p.images[0]||p.cover;
-    var main='<div class="main" '+(p.video?'data-video="'+p.video+'"':(p.images[0]?'data-img="'+p.images[0]+'"':(p.cover?'data-local="'+p.cover+'"':'')))+'>'+
-      (cover?'<img loading="lazy" src="'+(p.video||p.images[0]?THUMB(cover):cover)+'" alt="'+esc(p.title)+'" onerror="'+fb(p.icon)+'">':'<div class="fallback">'+p.icon+'</div>')+
-      (p.video?'<span class="play" aria-label="Play video"></span><span class="mlabel">▶ Watch demo</span>':'')+'</div>';
+    var cover=p.video||p.images[0]||p.cover;var isLocal=!!(p.vid||(!p.video&&!p.images[0]&&p.cover));
+    var main='<div class="main" '+(p.vid?'data-vid="'+p.vid+'" data-vtt="'+(p.vtt||'')+'" data-poster="'+p.cover+'"':(p.video?'data-video="'+p.video+'"':(p.images[0]?'data-img="'+p.images[0]+'"':(p.cover?'data-local="'+p.cover+'"':''))))+'>'+
+      (cover?'<img loading="lazy" src="'+(isLocal?cover:THUMB(cover))+'" alt="'+esc(p.title)+'" onerror="'+fb(p.icon)+'">':'<div class="fallback">'+p.icon+'</div>')+
+      ((p.video||p.vid)?'<span class="play" aria-label="Play video"></span><span class="mlabel">▶ '+(p.vid?'Watch overview (13 min)':'Watch demo')+'</span>':'')+'</div>';
     var vids=(p.videos||[]).map(function(id){return '<button class="vthumb" data-video="'+id+'" aria-label="Play second demo video"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.style.display=\'none\'"><i>▶</i></button>'}).join('');
     var lthumbs=(p.localImages||[]).map(function(u){return '<button data-local="'+u+'" aria-label="Open image"><img loading="lazy" src="'+u+'" alt=""></button>'}).join('');
     var thumbs=(p.images.length||vids||lthumbs)?'<div class="thumbs">'+vids+lthumbs+p.images.map(function(id){return '<button data-img="'+id+'" aria-label="Open image"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.parentNode.style.display=\'none\'"></button>'}).join('')+'</div>':'';
@@ -917,8 +920,9 @@ var STACK=['Python','YOLOv8','OpenCV','TensorFlow','PyTorch','ByteTrack','Arduin
   modal.onclick=function(e){if(e.target===modal)close()};
   addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   document.addEventListener('click',function(e){
-    var v=e.target.closest('[data-video]'),im=e.target.closest('[data-img]'),d=e.target.closest('[data-doc]'),l=e.target.closest('[data-local]');
-    if(v)open('<iframe src="'+PREVIEW(v.dataset.video)+'" allow="autoplay; fullscreen" allowfullscreen></iframe>');
+    var vv=e.target.closest('[data-vid]'),v=e.target.closest('[data-video]'),im=e.target.closest('[data-img]'),d=e.target.closest('[data-doc]'),l=e.target.closest('[data-local]');
+    if(vv)open('<video controls autoplay playsinline preload="metadata" poster="'+vv.dataset.poster+'" src="'+vv.dataset.vid+'">'+(vv.dataset.vtt?'<track kind="captions" src="'+vv.dataset.vtt+'" srclang="en" label="English" default>':'')+'</video>');
+    else if(v)open('<iframe src="'+PREVIEW(v.dataset.video)+'" allow="autoplay; fullscreen" allowfullscreen></iframe>');
     else if(im)open('<img src="'+THUMB(im.dataset.img,2000)+'" alt="">');
     else if(d)open('<iframe class="doc" src="'+PREVIEW(d.dataset.doc)+'"></iframe>');
     else if(l)open('<img src="'+l.dataset.local+'" alt="">');
