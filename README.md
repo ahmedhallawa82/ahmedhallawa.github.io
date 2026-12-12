@@ -5,7 +5,7 @@ Live site: https://ahmedhallawa82.github.io/ahmedhallawa.github.io/
 | File | What it is |
 |---|---|
 | `index.html` | The whole website |
-| `Ahmed_Hallawa_CV.pdf` | Professional CV (the "Professional CV" button) |
+| `Ahmed_Hallawa_Professional_CV.pdf` | Professional CV (the "Professional CV" button) |
 | `Ahmed_Hallawa_Volunteer_CV.pdf` | Volunteer CV (the "Volunteer CV" button) |
 | `ahmed.jpg`, `ai-master-class.jpg` | Profile photo and certificate image |
 
