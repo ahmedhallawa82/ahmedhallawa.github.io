@@ -764,7 +764,17 @@ var PROJECTS=[
   points:['Flask app with about 140 routes, 3 user roles and a role-based permission system; 5 courses, 35 lectures, 525 slides, 2,100 questions.','Search over slides (TF-IDF, BM25, LSA) + a “Not found” gate; MobileNetV2 + OCR recognise the lecture from a phone photo.','Rafiq: a three-layer assistant (care rules, trained understanding model, guarded LLM agent) with a Care option for student well-being.','Exams with timer and auto-grading, Study Studio (summary, flash cards, mind map), progress and study plan, activity log, daily backups.'],
   chips:['Python','Flask','scikit-learn','TensorFlow / Keras','MobileNetV2','Tesseract OCR','NLP / RAG','Arabic RTL'],
   cover:'masar/poster.jpg', vid:'masar/overview.mp4', vtt:'masar/overview.vtt', images:[],
-  links:[['GitHub repo ↗','https://github.com/ahmedhallawa82/Masar'],['Overview video ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Overview_Video.mp4'],['Technical report ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Technical_Report.pdf'],['Live site ↗','https://ahmedhallawa.pythonanywhere.com']]}
+  links:[['GitHub repo ↗','https://github.com/ahmedhallawa82/Masar'],['Overview video ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Overview_Video.mp4'],['Technical report ↗','https://github.com/ahmedhallawa82/Masar/blob/main/Masar_Technical_Report.pdf'],['Live site ↗','https://ahmedhallawa.pythonanywhere.com']]},
+
+ {group:'sw', cat:'desktop', icon:'👾', meta:'Personal project · Dec 2026 · v1.1 released for Windows & Mac',
+  title:'Pixel Pal — Desktop Companion App',
+  desc:'Little pixel-art people that live on your desktop: they walk along the taskbar (or above the Mac Dock), react to what you are doing, chat in Egyptian Arabic or English, remind you of things and play games with you. A studio window lets you design characters and change every setting. Free, with an installer for Windows and a .dmg app for Mac.',
+  kpis:[['200','gallery characters'],['147+','chat topics (AR / EN)'],['2','platforms: Windows, Mac'],['30 / 30','Mac self-test checks']],
+  points:['One Python + tkinter code base packaged as a Windows installer (no admin rights) and two Mac apps (Apple chip and Intel).','Character editor with hair, beards, clothes, accessories and age, Undo / Redo, and a one-click gallery of 200 characters.','Moods react to working, studying, coding, gaming and late nights; typing speed uses only the number of key presses, never which keys.','Reminders (water, stretch, prayer times, Pomodoro), Gregorian + Hijri calendar, quizzes and mini-games with badges.','Optional Models page: paste one API key (Gemini, Claude, OpenAI, Groq, DeepSeek and more) and the provider is detected, with tokens and cost per model.','All data stays on the computer with daily backups and a safe copy restored after a reinstall; full Arabic right-to-left UI and light / dark themes.'],
+  chips:['Python','tkinter','Pixel art','Windows installer','macOS .dmg','LLM APIs','Arabic RTL'],
+  cover:'pixelpal/poster.png', vid:'pixelpal/demo.mp4', vlabel:'Watch the tour (1 min)', pos:'left center', images:[],
+  localImages:['pixelpal/home.png','pixelpal/chars_gallery.png','pixelpal/moods.png','pixelpal/games.png','pixelpal/cal.png','pixelpal/dark_home.png'],
+  links:[['GitHub repo ↗','https://github.com/ahmedhallawa82/PixelPal'],['Download for Windows ↗','https://github.com/ahmedhallawa82/PixelPal/releases/latest/download/PixelPal_Setup.exe'],['Download for Mac ↗','https://github.com/ahmedhallawa82/PixelPal/releases/latest'],['Release notes ↗','https://github.com/ahmedhallawa82/PixelPal/blob/main/CHANGELOG.md']]}
 ];
 
 var GROUPS=[
@@ -810,8 +820,8 @@ var STACK=['Python','YOLOv8','OpenCV','TensorFlow','PyTorch','ByteTrack','Arduin
   function card(p){
     var cover=p.video||p.images[0]||p.cover;var isLocal=!!(p.vid||(!p.video&&!p.images[0]&&p.cover));
     var main='<div class="main" '+(p.vid?'data-vid="'+p.vid+'" data-vtt="'+(p.vtt||'')+'" data-poster="'+p.cover+'"':(p.video?'data-video="'+p.video+'"':(p.images[0]?'data-img="'+p.images[0]+'"':(p.cover?'data-local="'+p.cover+'"':''))))+'>'+
-      (cover?'<img loading="lazy" src="'+(isLocal?cover:THUMB(cover))+'" alt="'+esc(p.title)+'" onerror="'+fb(p.icon)+'">':'<div class="fallback">'+p.icon+'</div>')+
-      ((p.video||p.vid)?'<span class="play" aria-label="Play video"></span><span class="mlabel">▶ '+(p.vid?'Watch overview (13 min)':'Watch demo')+'</span>':'')+'</div>';
+      (cover?'<img loading="lazy" src="'+(isLocal?cover:THUMB(cover))+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+' alt="'+esc(p.title)+'" onerror="'+fb(p.icon)+'">':'<div class="fallback">'+p.icon+'</div>')+
+      ((p.video||p.vid)?'<span class="play" aria-label="Play video"></span><span class="mlabel">▶ '+(p.vlabel||(p.vid?'Watch overview (13 min)':'Watch demo'))+'</span>':'')+'</div>';
     var vids=(p.videos||[]).map(function(id){return '<button class="vthumb" data-video="'+id+'" aria-label="Play second demo video"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.style.display=\'none\'"><i>▶</i></button>'}).join('');
     var lthumbs=(p.localImages||[]).map(function(u){return '<button data-local="'+u+'" aria-label="Open image"><img loading="lazy" src="'+u+'" alt=""></button>'}).join('');
     var thumbs=(p.images.length||vids||lthumbs)?'<div class="thumbs">'+vids+lthumbs+p.images.map(function(id){return '<button data-img="'+id+'" aria-label="Open image"><img loading="lazy" src="'+THUMB(id,300)+'" alt="" onerror="this.parentNode.style.display=\'none\'"></button>'}).join('')+'</div>':'';
